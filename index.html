@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Playtopia</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            margin:0;
+            min-height:100vh;
+            font-family:Arial, Helvetica, sans-serif;
+
+            background:
+                radial-gradient(circle at 10% 15%, white 0 5px, transparent 6px),
+                radial-gradient(circle at 90% 20%, white 0 5px, transparent 6px),
+                radial-gradient(circle at 20% 85%, white 0 4px, transparent 5px),
+                linear-gradient(135deg,#ffafd0,#ffd5e6,#fff0f7);
+
+            background-size:180px 180px,220px 220px,250px 250px,100% 100%;
+        }
+
+        .container{
+            max-width:1200px;
+        }
+
+        /* ENCABEZADO */
+
+        .hero-playtopia{
+            background:rgba(255,255,255,.60);
+            border:3px solid rgba(255,255,255,.8);
+            border-radius:35px;
+            padding:30px 20px;
+            margin-top:30px;
+            margin-bottom:35px;
+
+            box-shadow:
+                0 15px 35px rgba(180,30,90,.18);
+
+            backdrop-filter:blur(10px);
+        }
+
+        .logo-playtopia{
+            width:75px;
+            height:75px;
+            margin:auto;
+
+            display:flex;
+            align-items:center;
+            justify-content:center;
+
+            background:linear-gradient(135deg,#ff4081,#ff8fba);
+            border-radius:50%;
+
+            font-size:38px;
+
+            box-shadow:
+                0 8px 20px rgba(233,30,99,.3);
+
+            animation:flotar 2s infinite ease-in-out;
+        }
+
+        .hero-playtopia h1{
+            margin:15px 0 5px;
+            color:#d4145a;
+            font-size:65px;
+            font-weight:900;
+            letter-spacing:4px;
+
+            text-shadow:
+                3px 3px 0 white,
+                6px 8px 15px rgba(180,30,90,.25);
+        }
+
+        .hero-playtopia p{
+            font-size:20px;
+            color:#8d4262;
+            font-weight:bold;
+        }
+
+        .linea-decorativa{
+            width:180px;
+            height:5px;
+            margin:10px auto;
+
+            border-radius:20px;
+
+            background:linear-gradient(
+                90deg,
+                #ff80ab,
+                #e91e63,
+                #ff80ab
+            );
+        }
+
+        .mini-decoracion{
+            font-size:18px;
+            letter-spacing:8px;
+        }
+
+        /* NOMBRE */
+
+        .form-label{
+            color:#b51655;
+            font-weight:bold;
+            font-size:18px;
+        }
+
+        #nombreJugador{
+            border:3px solid #ff8fba;
+            border-radius:30px;
+            padding:13px;
+            box-shadow:0 5px 15px rgba(220,40,110,.12);
+        }
+
+        #nombreJugador:focus{
+            border-color:#e91e63;
+            box-shadow:0 0 0 5px rgba(233,30,99,.12);
+        }
+
+        #saludo{
+            color:#d4145a;
+            font-weight:bold;
+        }
+
+        /* TARJETAS */
+
+        .card{
+            border:none !important;
+            border-radius:25px !important;
+            overflow:hidden;
+
+            background:rgba(255,255,255,.92);
+
+            box-shadow:
+                0 10px 25px rgba(180,30,90,.18);
+
+            transition:all .35s ease;
+        }
+
+        .card:hover{
+            transform:translateY(-12px) scale(1.025);
+
+            box-shadow:
+                0 20px 40px rgba(190,30,100,.28),
+                0 0 25px rgba(255,120,180,.35);
+        }
+
+        /* IMÁGENES */
+
+        .card-img-top{
+            height:220px !important;
+            object-fit:cover;
+
+            transition:transform .5s ease;
+        }
+
+        .card:hover .card-img-top{
+            transform:scale(1.08);
+        }
+
+        /* TEXTOS */
+
+        .card-title{
+            color:#d4145a;
+            font-size:23px;
+            font-weight:800;
+        }
+
+        .card-body p:first-of-type{
+            color:#ff9d00;
+            font-weight:bold;
+        }
+
+        .card-text{
+            min-height:48px;
+        }
+
+        /* BOTONES */
+
+        .btn-danger{
+            background:linear-gradient(135deg,#ff4081,#e91e63);
+            border:none;
+
+            border-radius:50px !important;
+
+            padding:10px 30px;
+
+            font-weight:bold;
+
+            box-shadow:0 5px 12px rgba(233,30,99,.25);
+
+            transition:all .25s ease;
+        }
+
+        .btn-danger:hover{
+            background:linear-gradient(135deg,#e91e63,#c2185b);
+
+            transform:scale(1.08);
+
+            box-shadow:
+                0 8px 20px rgba(233,30,99,.4);
+        }
+
+        /* ANIMACIONES */
+
+        @keyframes flotar{
+
+            0%,100%{
+                transform:translateY(0);
+            }
+
+            50%{
+                transform:translateY(-8px);
+            }
+
+        }
+
+        /* CELULAR */
+
+        @media(max-width:768px){
+
+            .hero-playtopia h1{
+                font-size:45px;
+            }
+
+            .card-img-top{
+                height:200px !important;
+            }
+
+            #nombreJugador{
+                width:90% !important;
+            }
+
+        }
+
+    </style>
+</head>
+
+
+<body>
+
+    <!-- ENCABEZADO -->
+
+    <div class="container text-center">
+
+        <div class="hero-playtopia">
+
+            <div class="logo-playtopia">
+                🎀
+            </div>
+
+            <h1>PLAYTOPIA</h1>
+
+            <div class="linea-decorativa"></div>
+
+            <p>🎮 ¡Tu mundo de juegos comienza aquí! 🎮</p>
+
+            <div class="mini-decoracion">
+                💋💗🤪💋💗
+            </div>
+
+        </div>
+
+
+        <!-- NOMBRE DEL JUGADOR -->
+
+        <div class="mt-4">
+
+            <label class="form-label">
+                Nombre del jugador
+            </label>
+
+            <input
+                type="text"
+                id="nombreJugador"
+                class="form-control w-50 mx-auto text-center"
+                placeholder="Escribe tu nombre">
+
+            <button
+                class="btn btn-danger mt-3"
+                onclick="mostrarNombre()">
+
+                Guardar nombre
+
+            </button>
+
+            <h4 class="mt-3" id="saludo"></h4>
+
+        </div>
+
+
+        <!-- JUEGOS -->
+
+        <div class="row mt-5">
+
+            <!-- JUEGO 1 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/adivina el numero 2.jpg"
+                        class="card-img-top"
+                        alt="Adivina el Número">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            🎯 Adivina el Número
+                        </h5>
+
+                        <p>⭐ Fácil</p>
+
+                        <p class="card-text">
+                            Adivina el número secreto antes de quedarte sin intentos.
+                        </p>
+
+                        <a
+                            href="adivina-numero.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 2 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/piedra papel o tijera 2.jpg"
+                        class="card-img-top"
+                        alt="Piedra, Papel o Tijera">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            ✂️ Piedra, Papel o Tijera
+                        </h5>
+
+                        <p>⭐⭐ Fácil</p>
+
+                        <p class="card-text">
+                            Enfréntate a la computadora y demuestra quién gana.
+                        </p>
+
+                        <a
+                            href="piedra-papel-tijera.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 3 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/adivina el pais 2.jpg"
+                        class="card-img-top"
+                        alt="Adivina el País">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            🌍 Adivina el País
+                        </h5>
+
+                        <p>⭐⭐⭐ Intermedio</p>
+
+                        <p class="card-text">
+                            Observa las pistas o la bandera y descubre el país correcto.
+                        </p>
+
+                        <a
+                            href="adivina-pais.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 4 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/memoria 2.jpg"
+                        class="card-img-top"
+                        alt="Memoria">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            🧠 Memoria
+                        </h5>
+
+                        <p>⭐⭐⭐ Intermedio</p>
+
+                        <p class="card-text">
+                            Encuentra todas las parejas de cartas en el menor tiempo posible.
+                        </p>
+
+                        <a
+                            href="memoria.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 5 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/quiz 2.jpg"
+                        class="card-img-top"
+                        alt="Quiz">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            ❓ Quiz
+                        </h5>
+
+                        <p>⭐⭐⭐ Intermedio</p>
+
+                        <p class="card-text">
+                            Responde preguntas de cultura general y consigue la mejor puntuación.
+                        </p>
+
+                        <a
+                            href="quiz.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 6 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/rompecabezas 2.jpg"
+                        class="card-img-top"
+                        alt="Rompecabezas">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            🧩 Rompecabezas
+                        </h5>
+
+                        <p>⭐⭐⭐⭐ Difícil</p>
+
+                        <p class="card-text">
+                            Ordena todas las piezas hasta completar la imagen.
+                        </p>
+
+                        <a
+                            href="rompecabezas.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 7 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/triki 2.jpg"
+                        class="card-img-top"
+                        alt="Triki">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            ❌⭕ Triki
+                        </h5>
+
+                        <p>⭐⭐ Fácil</p>
+
+                        <p class="card-text">
+                            Consigue tres símbolos seguidos antes que tu rival.
+                        </p>
+
+                        <a
+                            href="triki.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 8 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/ahorcado.1.jpg"
+                        class="card-img-top"
+                        alt="Ahorcado">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            💀 Ahorcado
+                        </h5>
+
+                        <p>⭐⭐⭐⭐ Difícil</p>
+
+                        <p class="card-text">
+                            Adivina la palabra antes de completar el dibujo del ahorcado.
+                        </p>
+
+                        <a
+                            href="ahorcado.1.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- JUEGO 9 -->
+
+            <div class="col-md-4 mb-4">
+
+                <div class="card h-100">
+
+                    <img
+                        src="img/snake 2.jpg"
+                        class="card-img-top"
+                        alt="Snake">
+
+                    <div class="card-body text-center">
+
+                        <h5 class="card-title">
+                            🐍 Snake
+                        </h5>
+
+                        <p>⭐⭐⭐⭐⭐ Experto</p>
+
+                        <p class="card-text">
+                            Controla la serpiente, consigue comida y evita chocar.
+                        </p>
+
+                        <a
+                            href="snake.html"
+                            class="btn btn-danger">
+
+                            Jugar
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script>
+
+        function mostrarNombre(){
+
+            let nombre =
+                document.getElementById("nombreJugador").value;
+
+            if(nombre === ""){
+
+                document.getElementById("saludo").innerHTML =
+                    "⚠️ Por favor escribe tu nombre";
+
+            }else{
+
+                let ultimo =
+                    nombre.charAt(nombre.length - 1).toLowerCase();
+
+                let saludo = "";
+
+                if(ultimo === "a"){
+
+                    saludo =
+                        "🎉 Bienvenida, " +
+                        nombre +
+                        " a Playtopia";
+
+                }else{
+
+                    saludo =
+                        "🎉 Bienvenido, " +
+                        nombre +
+                        " a Playtopia";
+
+                }
+
+                document.getElementById("saludo").innerHTML =
+                    saludo;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>
